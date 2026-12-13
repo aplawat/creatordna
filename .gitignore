@@ -1,0 +1,18 @@
+# Flutter/Dart
+app/.dart_tool/
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/*.iml
+app/android/key.properties
+*.jks
+*.keystore
+# Worker
+worker/node_modules/
+worker/.wrangler/
+worker/.dev.vars
+# OS
+.DS_Store
+Thumbs.db
+app/.idea/
+app/.metadata.bak
