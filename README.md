@@ -65,7 +65,7 @@ cd app
 flutter pub get
 flutter test                 # unit + widget tests
 flutter run                  # demo mode, no keys needed
-flutter build apk --release  # APK in build/app/outputs/flutter-apk/
+flutter build apk --release --split-per-abi  # needs JDK 21 (AGP 9); use app-arm64-v8a-release.apk for phones
 ```
 
 Live AI: deploy `worker/` (see [docs/LAUNCH.md](docs/LAUNCH.md)) and either build with

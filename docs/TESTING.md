@@ -26,9 +26,9 @@ What they cover:
 
 ## 2. Install on your Android phone (demo mode)
 
-1. Get the APK: download `creatordna.apk` (attached in the Devin session or a GitHub release), or build it with `cd app && flutter build apk --release` (output: `app/build/app/outputs/flutter-apk/app-release.apk`).
+1. Get the APK: download `creatordna-arm64.apk` (attached in the Devin session or a GitHub release), or build it with `cd app && flutter build apk --release --split-per-abi` (needs JDK 21; output: `app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk`, works on almost all phones from 2017 on).
 2. Copy it to your phone (Google Drive, USB or WhatsApp to yourself) and tap it. Allow **Install unknown apps** for that app when Android asks.
-3. Or with USB debugging on: `flutter install` or `adb install app-release.apk`.
+3. Or with USB debugging on: `flutter install` or `adb install app-arm64-v8a-release.apk`.
 
 Without a backend the app runs in **demo mode**: AI answers come from built-in templates, so everything can be clicked through offline. Real AI quality needs step 3.
 
