@@ -2,6 +2,14 @@
 
 There are 3 levels: automated tests (2 minutes), the app on your phone in demo mode (15 minutes, no keys or money needed), and live AI + subscriptions (before launch).
 
+
+## iPhone (web demo, free)
+
+1. Open https://aplawat.github.io/creatordna/ in Safari.
+2. Tap Share → **Add to Home Screen** to open it like an app.
+3. Test onboarding, Creator DNA, Ideas, Sameness Radar, Scripts and Hook Lab (steps below). Studio (camera, editor) needs the native iOS/Android build.
+4. Data is stored in Safari for this site; clearing website data resets the app.
+
 ## 1. Automated tests
 
 Requirements: [Flutter SDK](https://docs.flutter.dev/get-started/install) and Node.js 18+.
