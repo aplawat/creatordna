@@ -11,6 +11,6 @@ class AppConfig {
   static const yearlyProductId = 'creatordna_pro_yearly';
   static const productIds = {monthlyProductId, yearlyProductId};
 
-  static const privacyUrl = 'https://github.com/creatordna/creatordna/blob/main/docs/PRIVACY.md';
-  static const termsUrl = 'https://github.com/creatordna/creatordna/blob/main/docs/TERMS.md';
+  static const privacyUrl = 'https://github.com/aplawat/creatordna/blob/main/docs/PRIVACY.md';
+  static const termsUrl = 'https://github.com/aplawat/creatordna/blob/main/docs/TERMS.md';
 }

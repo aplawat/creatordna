@@ -1,4 +1,5 @@
 # CreatorDNA
+n**Live web demo** (open on iPhone or Android, then Share → Add to Home Screen): https://aplawat.github.io/creatordna/ — Studio (camera + editor) needs the native app.
 
 **An AI content studio that makes every creator sound like themselves, not like everyone else.**
 
