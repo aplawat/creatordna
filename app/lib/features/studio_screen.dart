@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -27,6 +28,16 @@ class StudioScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (kIsWeb) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Studio')),
+        body: const EmptyState(
+          icon: Icons.phone_iphone,
+          title: 'Studio runs in the app',
+          subtitle: "Teleprompter filming, rough cuts, captions and export use your phone's camera and on-device video engine. Install the iPhone or Android app to use them.",
+        ),
+      );
+    }
     final s = context.watch<AppState>();
     return Scaffold(
       appBar: AppBar(title: const Text('Studio')),

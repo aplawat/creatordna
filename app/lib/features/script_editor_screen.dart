@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
@@ -85,6 +86,11 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen> {
   }
 
   Future<void> _toVideo({required bool teleprompter}) async {
+    if (kIsWeb) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Filming and editing need the iPhone or Android app.')));
+      return;
+    }
     await _save();
     if (!mounted) return;
     final s = context.read<AppState>();
