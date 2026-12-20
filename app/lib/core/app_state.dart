@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -5,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'config.dart';
 import 'models.dart';
+import '../services/insights.dart';
 
 /// Local-first state: everything lives on the device (no server, no hosting cost).
 class AppState extends ChangeNotifier {
@@ -19,6 +21,7 @@ class AppState extends ChangeNotifier {
   List<Script> scripts = [];
   List<VideoProject> projects = [];
   bool isPro = false;
+  bool waitlisted = false;
   String proxyUrlOverride = '';
   String appKeyOverride = '';
 
@@ -34,11 +37,13 @@ class AppState extends ChangeNotifier {
     scripts = decodeList(_prefs.getString('scripts'), Script.fromJson);
     projects = decodeList(_prefs.getString('projects'), VideoProject.fromJson);
     isPro = _prefs.getBool('isPro') ?? false;
+    waitlisted = _prefs.getBool('waitlisted') ?? false;
     proxyUrlOverride = _prefs.getString('proxyUrl') ?? '';
     appKeyOverride = _prefs.getString('appKey') ?? '';
   }
 
   Future<void> saveDna(CreatorDna d) async {
+    if (dna == null) unawaited(Insights.track('dna_built'));
     dna = d;
     await _prefs.setString('dna', jsonEncode(d.toJson()));
     notifyListeners();
@@ -66,6 +71,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> upsertScript(Script s) async {
     final exists = scripts.any((x) => x.id == s.id);
+    if (!exists) unawaited(Insights.track('script_created'));
     scripts = exists ? scripts.map((x) => x.id == s.id ? s : x).toList() : [s, ...scripts];
     await _prefs.setString('scripts', encodeList(scripts, (x) => x.toJson()));
     notifyListeners();
@@ -93,6 +99,12 @@ class AppState extends ChangeNotifier {
   Future<void> setPro(bool value) async {
     isPro = value;
     await _prefs.setBool('isPro', value);
+    notifyListeners();
+  }
+
+  Future<void> setWaitlisted() async {
+    waitlisted = true;
+    await _prefs.setBool('waitlisted', true);
     notifyListeners();
   }
 
@@ -132,6 +144,7 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> recordUse(String name, [int count = 1]) async {
+    unawaited(Insights.track('use_$name'));
     final key = name == 'export' ? _monthKey(name) : _dayKey(name);
     await _prefs.setInt(key, (_prefs.getInt(key) ?? 0) + count);
     notifyListeners();

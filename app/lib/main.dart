@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -5,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/app_state.dart';
 import 'features/home_shell.dart';
 import 'features/onboarding_screen.dart';
+import 'services/insights.dart';
 import 'services/subscription_service.dart';
 
 Future<void> main() async {
@@ -13,6 +16,7 @@ Future<void> main() async {
   final state = AppState(prefs);
   final subs = SubscriptionService(state);
   subs.init();
+  unawaited(Insights.track('app_open'));
   runApp(CreatorDnaApp(state: state, subscriptions: subs));
 }
 

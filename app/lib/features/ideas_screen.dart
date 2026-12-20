@@ -4,7 +4,9 @@ import 'package:provider/provider.dart';
 import '../core/app_state.dart';
 import '../core/config.dart';
 import '../core/models.dart';
+import '../services/insights.dart';
 import '../widgets/common.dart';
+import 'feedback_sheet.dart';
 import 'radar_screen.dart';
 import 'script_editor_screen.dart';
 
@@ -40,6 +42,8 @@ class _IdeasScreenState extends State<IdeasScreen> {
     final left = AppConfig.freeIdeasPerDay - s.usedToday('ideas');
     return Scaffold(
       appBar: AppBar(title: const Text('Idea Engine'), actions: [
+        if (Insights.formsEnabled)
+          IconButton(key: const Key('open_feedback'), tooltip: 'Send feedback', icon: const Icon(Icons.feedback_outlined), onPressed: () => showFeedbackSheet(context)),
         FilterChip(label: const Text('Saved'), selected: _savedOnly, onSelected: (v) => setState(() => _savedOnly = v)),
         const SizedBox(width: 8),
       ]),

@@ -12,7 +12,9 @@ CreatorDNA is designed to keep your content on your device.
 
 **Purchases.** Subscriptions are handled by Google Play or the Apple App Store. We never see your payment details.
 
-**Analytics and ads.** None.
+**Usage analytics.** We count anonymous events such as "app opened", "ideas generated" or "paywall viewed" with GoatCounter (https://www.goatcounter.com), which uses no cookies and does not identify you. These events never include your captions, ideas, scripts or videos. We show no ads.
+
+**Waitlist and feedback.** If you join the Pro waitlist or send feedback, the email, price choice, rating and comment you type are stored in a Google Form owned by us and used only to contact you about CreatorDNA. Email aplawat25@gmail.com to have them deleted.
 
 **Children.** CreatorDNA is not directed at children under 13.
 

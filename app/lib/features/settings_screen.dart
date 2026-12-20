@@ -4,8 +4,10 @@ import 'package:provider/provider.dart';
 
 import '../core/app_state.dart';
 import '../core/config.dart';
+import '../services/insights.dart';
 import '../services/subscription_service.dart';
 import '../widgets/common.dart';
+import 'feedback_sheet.dart';
 import 'paywall_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -61,6 +63,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
           subtitle: Text(s.isPro ? 'Unlimited everything' : 'Tap to start your 7-day free trial'),
           onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PaywallScreen())),
         ),
+        if (Insights.formsEnabled)
+          ListTile(
+            leading: const Icon(Icons.feedback_outlined),
+            title: const Text('Send feedback'),
+            subtitle: const Text('Tell us what to build next'),
+            onTap: () => showFeedbackSheet(context),
+          ),
         ListTile(
           leading: const Icon(Icons.restore),
           title: const Text('Restore purchases'),
@@ -85,7 +94,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         const ListTile(
           leading: Icon(Icons.privacy_tip_outlined),
           title: Text('Privacy'),
-          subtitle: Text('Your DNA, scripts and videos stay on this device. Text/audio is sent to the AI only when you tap an AI action.'),
+          subtitle: Text('Your DNA, scripts and videos stay on this device. Text/audio is sent to the AI only when you tap an AI action. We count anonymous feature usage (no cookies, no content).'),
         ),
         ListTile(
           leading: const Icon(Icons.delete_forever, color: Colors.red),

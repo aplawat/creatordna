@@ -31,6 +31,7 @@ class ScriptsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Scripts')),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
         key: const Key('new_script'),
         onPressed: () => _newBlank(context),
         icon: const Icon(Icons.add),

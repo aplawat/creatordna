@@ -42,6 +42,7 @@ class StudioScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Studio')),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
         key: const Key('new_project'),
         onPressed: () => _newFromGallery(context),
         icon: const Icon(Icons.video_call),

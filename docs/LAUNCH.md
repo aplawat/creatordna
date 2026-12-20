@@ -80,3 +80,23 @@ Needs a Mac with Xcode and the Apple Developer Program ($99/year). Create the sa
 ## 7. Resume line
 
 > Built and launched CreatorDNA, a Flutter + Cloudflare Workers AI content studio for short-form creators: on-device FFmpeg editing (silence removal, auto-captions, 9:16 reframing), an embedding-based originality scorer ("Sameness Radar"), voice-profile-conditioned LLM generation, and freemium subscriptions with free trials; zero fixed infrastructure cost, 30+ automated tests.
+
+
+## Validate demand for free (before paying Apple's $99)
+
+The web demo has three free tools, all off until configured in `app/lib/core/config.dart`:
+
+| Tool | Where | What you learn |
+|---|---|---|
+| Usage analytics (GoatCounter, no cookies) | every visit and feature use | visitors, DNA built, ideas/Radar/scripts used, paywall views, limit hits, people who want filming/editing |
+| Pro waitlist | paywall (shown when store subscriptions are unavailable, e.g. on web) | emails of people who would pay, and the price they pick |
+| Feedback | Ideas tab feedback icon, Settings → Send feedback | 1–5 rating, comment, optional email |
+
+**Setup**
+1. GoatCounter: sign up free at https://www.goatcounter.com/signup with code `creatordna` (your dashboard is https://creatordna.goatcounter.com). Set `goatCounterCode` to that code.
+2. Google Form: create a form with 5 **Short answer** questions named Type, Email, Price, Rating, Message (none required, "Collect email addresses" off, no sign-in required). Click ⋮ → **Get pre-filled link**, type `type`, `email`, `price`, `rating`, `message` into the matching questions, click **Get link** and copy it. Set `formLink` to that link. Responses → link to Sheets to see them in a spreadsheet.
+3. Push to `main`; the Pages workflow republishes the site.
+
+Events tracked: `app_open`, `dna_built`, `use_ideas`, `use_radar`, `use_export`, `script_created`, `paywall_view`, `paywall_limit_hit`, `waitlist_joined`, `feedback_sent`, `wants_teleprompter`, `wants_editor` (each prefixed with the platform, e.g. `web/use_ideas`).
+
+**Rule of thumb:** 30–50 waitlist emails choosing a paid price is a good signal to pay for the Apple Developer account.

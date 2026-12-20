@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -6,6 +8,7 @@ import 'package:uuid/uuid.dart';
 import '../core/app_state.dart';
 import '../core/models.dart';
 import '../logic/hook_scorer.dart';
+import '../services/insights.dart';
 import '../widgets/common.dart';
 import 'editor_screen.dart';
 import 'teleprompter_screen.dart';
@@ -87,6 +90,7 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen> {
 
   Future<void> _toVideo({required bool teleprompter}) async {
     if (kIsWeb) {
+      unawaited(Insights.track(teleprompter ? 'wants_teleprompter' : 'wants_editor'));
       ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Filming and editing need the iPhone or Android app.')));
       return;
